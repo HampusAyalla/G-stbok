@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gästbok - Inlägg</title>
+    <title>Alla inlägg</title>
 </head>
 <body>
-    <h1>Gästbokens inlägg</h1>
-        {% if text %}
-        {% for inlägg in text %}
-            <div class="inlagg">
-                <div class="tid">{{ inlagg.tid }}</div>
-                <div class="namn">{{ inlagg.namn }}</div>
-                <div class="meddelande">{{ inlagg.meddelande }}</div>
+    <h1>Här finns alla inlägg!</h1>
+
+    {% if text %}
+        {% for inlagg in text %}
+            <div style="border:2px solid #5c5c5c; padding:10px; margin-bottom:10px;">
+                <p><strong>{{ inlagg.namn }}</strong> skrev:</p>
+                <p>{{ inlagg.meddelande }}</p>
+                <small>{{ inlagg.tid }}</small>
             </div>
         {% endfor %}
     {% else %}
-        <p>Det finns inga inlägg ännu.</p>
+        <p>Inga inlägg ännu!</p>
     {% endif %}
 
-    <a href="/">Skriv ett nytt inlägg</a>
+    <a href="/">Tillbaka</a>
 </body>
 </html>
